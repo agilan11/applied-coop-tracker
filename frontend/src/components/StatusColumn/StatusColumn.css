@@ -7,6 +7,18 @@
   min-width: 0;
 }
 
+.status-column-drop {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: calc(-1 * var(--space-1));
+}
+
+.status-column-drop-text {
+  margin: var(--space-2) 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
 .status-interviewing {
   --status-color: var(--color-interviewing);
 }

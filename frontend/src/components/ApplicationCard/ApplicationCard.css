@@ -6,6 +6,10 @@
   box-shadow: var(--shadow);
 }
 
+.application-card-dragging {
+  opacity: 0.5;
+}
+
 .application-card p {
   margin: 0;
 }

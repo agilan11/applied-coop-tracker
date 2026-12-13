@@ -94,14 +94,7 @@ export default function ApplicationsPage() {
   return (
     <div className="page">
       <div className="applications-header">
-        <div>
-          <h1>My Applications</h1>
-          <p className="muted">
-            {loading
-              ? "Loading…"
-              : `${applications.length} application${applications.length === 1 ? "" : "s"} shown`}
-          </p>
-        </div>
+        <h1>My Applications</h1>
         {!editing && (
           <button
             type="button"
@@ -112,6 +105,11 @@ export default function ApplicationsPage() {
           </button>
         )}
       </div>
+      <p className="applications-count muted">
+        {loading
+          ? "Loading…"
+          : `${applications.length} application${applications.length === 1 ? "" : "s"} shown`}
+      </p>
 
       {editing && (
         <ApplicationForm
@@ -133,6 +131,10 @@ export default function ApplicationsPage() {
           {error}
         </p>
       )}
+
+      <p className="applications-hint muted">
+        Drag a card to another column, or use its Move to buttons.
+      </p>
 
       <StatusBoard
         applications={applications}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import PropTypes from "prop-types";
 import { APPLICATION_STATUSES, formatDate } from "../../utils/constants.js";
 import { applicationShape } from "../../utils/propShapes.js";
@@ -13,8 +14,27 @@ export default function ApplicationCard({
     (status) => status !== application.status,
   );
 
+  const [dragging, setDragging] = useState(false);
+
+  function handleDragStart(event) {
+    event.dataTransfer.setData("text/plain", application._id);
+    // The type name (readable during dragover) tells columns where the card
+    // came from, so its own column does not offer to accept it.
+    event.dataTransfer.setData(
+      `application/x-applied-${application.status.toLowerCase()}`,
+      "",
+    );
+    event.dataTransfer.effectAllowed = "move";
+    setDragging(true);
+  }
+
   return (
-    <article className="application-card">
+    <article
+      className={`application-card${dragging ? " application-card-dragging" : ""}`}
+      draggable="true"
+      onDragStart={handleDragStart}
+      onDragEnd={() => setDragging(false)}
+    >
       <h3 className="application-card-company">{application.company}</h3>
       <p className="application-card-role">{application.role}</p>
       <p className="application-card-date muted">
