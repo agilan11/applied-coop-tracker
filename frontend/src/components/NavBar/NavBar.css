@@ -66,6 +66,11 @@
   font-size: var(--text-sm);
 }
 
+.navbar-theme-toggle[aria-pressed="true"] {
+  background: var(--color-surface-2);
+  border-color: var(--color-primary);
+}
+
 @media (max-width: 640px) {
   .navbar-inner {
     gap: var(--space-2);
