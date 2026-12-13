@@ -6,6 +6,7 @@ import HomePage from "./components/HomePage/HomePage.jsx";
 import LoginPage from "./components/LoginPage/LoginPage.jsx";
 import RequireAuth from "./components/RequireAuth/RequireAuth.jsx";
 import ApplicationsPage from "./components/ApplicationsPage/ApplicationsPage.jsx";
+import StatsPage from "./components/StatsPage/StatsPage.jsx";
 import QuestionsPage from "./components/QuestionsPage/QuestionsPage.jsx";
 import QuestionDetail from "./components/QuestionDetail/QuestionDetail.jsx";
 import QuestionForm from "./components/QuestionForm/QuestionForm.jsx";
@@ -50,6 +51,14 @@ export default function App() {
               element={
                 <RequireAuth user={user}>
                   <ApplicationsPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/stats"
+              element={
+                <RequireAuth user={user}>
+                  <StatsPage />
                 </RequireAuth>
               }
             />

@@ -1,0 +1,51 @@
+.weekly-chart {
+  margin: 0;
+}
+
+.weekly-chart-svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+}
+
+.weekly-chart-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.weekly-chart-axis {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.weekly-chart-bar {
+  fill: var(--color-primary);
+}
+
+.weekly-chart-text {
+  fill: var(--color-muted);
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+}
+
+.weekly-chart-value {
+  fill: var(--color-text);
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+/* The SVG scales with its width, so on narrow screens the text is drawn
+   larger and every other week label is hidden to keep labels readable.
+   The visually hidden table below the chart still lists every week. */
+@media (max-width: 600px) {
+  .weekly-chart-text,
+  .weekly-chart-value {
+    font-size: var(--text-xl);
+  }
+
+  .weekly-chart-label-alt {
+    display: none;
+  }
+}

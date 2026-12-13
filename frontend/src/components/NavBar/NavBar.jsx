@@ -36,6 +36,13 @@ export default function NavBar({ user, onLogout }) {
               My Applications
             </NavLink>
           </li>
+          {user && (
+            <li>
+              <NavLink to="/stats" className={linkClass}>
+                Insights
+              </NavLink>
+            </li>
+          )}
           <li>
             <NavLink to="/questions" className={linkClass}>
               Question Bank

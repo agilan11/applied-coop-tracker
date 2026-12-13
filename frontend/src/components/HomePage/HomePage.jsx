@@ -49,6 +49,10 @@ export default function HomePage({ user }) {
                 before an interview.
               </li>
               <li>Edit or delete a card at any time. Only you can see it.</li>
+              <li>
+                Open Insights to see your totals, response rate, and
+                applications per week.
+              </li>
             </ol>
           </article>
           <article className="home-guide">
