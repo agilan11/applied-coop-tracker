@@ -1,53 +1,50 @@
-.question-detail {
-  max-width: 820px;
-}
-
 .question-detail-back {
   display: inline-block;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   font-weight: 600;
 }
 
 .question-detail-card {
+  max-width: var(--content-max-width);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
   box-shadow: var(--shadow);
 }
 
 .question-detail-card h1 {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
 }
 
 .question-detail-tags {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .question-detail-topic {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.85rem;
+  background: var(--color-surface-2);
+  color: var(--color-primary-hover);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .question-detail-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.75rem;
-  margin: 1.25rem 0;
-  padding: 1rem;
-  background: var(--color-bg);
-  border-radius: var(--radius);
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
 }
 
 .question-detail-facts dt {
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--color-muted);
@@ -58,7 +55,7 @@
 }
 
 .question-detail-card h2 {
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 .question-detail-notes {
@@ -67,8 +64,8 @@
 
 .question-detail-actions {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
 }

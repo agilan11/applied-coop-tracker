@@ -25,12 +25,12 @@ export default function ApplicationCard({
       )}
 
       <div className="application-card-move" role="group" aria-label="Move to">
-        <span className="muted">Move to:</span>
+        <span className="application-card-move-label muted">Move to:</span>
         {otherStatuses.map((status) => (
           <button
             key={status}
             type="button"
-            className="btn btn-small"
+            className="btn btn-secondary"
             onClick={() => onStatusChange(application._id, status)}
             aria-label={`Move ${application.company} to ${status}`}
           >
@@ -42,14 +42,14 @@ export default function ApplicationCard({
       <div className="application-card-actions">
         <button
           type="button"
-          className="btn btn-small"
+          className="btn btn-secondary"
           onClick={() => onEdit(application)}
         >
           Edit
         </button>
         <button
           type="button"
-          className="btn btn-small btn-danger"
+          className="btn btn-danger"
           onClick={() => onDelete(application)}
         >
           Delete

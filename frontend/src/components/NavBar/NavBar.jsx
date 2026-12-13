@@ -32,14 +32,14 @@ export default function NavBar({ user, onLogout }) {
               <span className="navbar-greeting">Hi, {user.displayName}</span>
               <button
                 type="button"
-                className="btn btn-small"
+                className="btn btn-secondary"
                 onClick={onLogout}
               >
                 Log out
               </button>
             </>
           ) : (
-            <Link to="/login" className="btn btn-small btn-primary">
+            <Link to="/login" className="btn btn-primary">
               Log in
             </Link>
           )}

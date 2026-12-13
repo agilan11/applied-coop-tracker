@@ -9,6 +9,7 @@ import ApplicationsPage from "./components/ApplicationsPage/ApplicationsPage.jsx
 import QuestionsPage from "./components/QuestionsPage/QuestionsPage.jsx";
 import QuestionDetail from "./components/QuestionDetail/QuestionDetail.jsx";
 import QuestionForm from "./components/QuestionForm/QuestionForm.jsx";
+import Footer from "./components/Footer/Footer.jsx";
 import NotFound from "./components/NotFound/NotFound.jsx";
 
 export default function App() {
@@ -31,49 +32,53 @@ export default function App() {
     navigate("/");
   }
 
-  if (checkingSession) {
-    return <p className="page muted">Loading…</p>;
-  }
-
   return (
     <>
-      <NavBar user={user} onLogout={handleLogout} />
-      <main>
-        <Routes>
-          <Route path="/" element={<HomePage user={user} />} />
-          <Route path="/login" element={<LoginPage onLogin={setUser} />} />
-          <Route
-            path="/applications"
-            element={
-              <RequireAuth user={user}>
-                <ApplicationsPage />
-              </RequireAuth>
-            }
-          />
-          <Route path="/questions" element={<QuestionsPage user={user} />} />
-          <Route
-            path="/questions/new"
-            element={
-              <RequireAuth user={user}>
-                <QuestionForm user={user} />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="/questions/:id"
-            element={<QuestionDetail user={user} />}
-          />
-          <Route
-            path="/questions/:id/edit"
-            element={
-              <RequireAuth user={user}>
-                <QuestionForm user={user} />
-              </RequireAuth>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      {!checkingSession && <NavBar user={user} onLogout={handleLogout} />}
+      <main id="main-content" tabIndex={-1}>
+        {checkingSession ? (
+          <p className="page muted">Loading…</p>
+        ) : (
+          <Routes>
+            <Route path="/" element={<HomePage user={user} />} />
+            <Route path="/login" element={<LoginPage onLogin={setUser} />} />
+            <Route
+              path="/applications"
+              element={
+                <RequireAuth user={user}>
+                  <ApplicationsPage />
+                </RequireAuth>
+              }
+            />
+            <Route path="/questions" element={<QuestionsPage user={user} />} />
+            <Route
+              path="/questions/new"
+              element={
+                <RequireAuth user={user}>
+                  <QuestionForm user={user} />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/questions/:id"
+              element={<QuestionDetail user={user} />}
+            />
+            <Route
+              path="/questions/:id/edit"
+              element={
+                <RequireAuth user={user}>
+                  <QuestionForm user={user} />
+                </RequireAuth>
+              }
+            />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        )}
       </main>
+      <Footer />
     </>
   );
 }

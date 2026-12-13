@@ -46,10 +46,11 @@ export default function QuestionDetail({ user }) {
   if (error) {
     return (
       <div className="page">
+        <h1>Question unavailable</h1>
         <p className="error-message" role="alert">
           {error}
         </p>
-        <Link to="/questions" className="btn">
+        <Link to="/questions" className="btn btn-secondary">
           Back to the question bank
         </Link>
       </div>
@@ -59,7 +60,7 @@ export default function QuestionDetail({ user }) {
   const isAuthor = user?._id === question.authorId;
 
   return (
-    <div className="page question-detail">
+    <div className="page">
       <Link to={backTo} className="question-detail-back">
         ← Back to results
       </Link>
@@ -109,7 +110,10 @@ export default function QuestionDetail({ user }) {
 
         {isAuthor && (
           <div className="question-detail-actions">
-            <Link to={`/questions/${question._id}/edit`} className="btn">
+            <Link
+              to={`/questions/${question._id}/edit`}
+              className="btn btn-secondary"
+            >
               Edit question
             </Link>
             <button

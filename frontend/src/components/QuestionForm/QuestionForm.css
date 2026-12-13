@@ -1,28 +1,25 @@
-.question-form-page {
-  max-width: 820px;
-}
-
 .question-form {
+  max-width: var(--content-max-width);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
   box-shadow: var(--shadow);
 }
 
 .question-form-field {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .question-form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 .question-form-actions {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }

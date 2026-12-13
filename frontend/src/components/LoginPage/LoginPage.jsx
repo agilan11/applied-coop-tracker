@@ -125,7 +125,7 @@ export default function LoginPage({ onLogin }) {
           {isRegister ? "Already have an account?" : "New to Applied?"}{" "}
           <button
             type="button"
-            className="login-switch-button"
+            className="btn btn-secondary"
             onClick={switchMode}
           >
             {isRegister ? "Log in" : "Create an account"}

@@ -23,7 +23,7 @@ export default function HomePage({ user }) {
               Log in or create an account
             </Link>
           )}
-          <Link to="/questions" className="btn">
+          <Link to="/questions" className="btn btn-secondary">
             Browse the question bank
           </Link>
         </div>

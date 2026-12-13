@@ -1,16 +1,16 @@
 .application-form {
   background: var(--color-surface);
   border: 1px solid var(--color-primary);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
   box-shadow: var(--shadow);
 }
 
 .application-form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .application-form-notes {
@@ -19,6 +19,6 @@
 
 .application-form-actions {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }

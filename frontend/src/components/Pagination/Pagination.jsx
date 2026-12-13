@@ -8,7 +8,7 @@ export default function Pagination({ page, pages, onPageChange }) {
     <nav className="pagination" aria-label="Question pages">
       <button
         type="button"
-        className="btn"
+        className="btn btn-secondary"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
       >
@@ -19,7 +19,7 @@ export default function Pagination({ page, pages, onPageChange }) {
       </span>
       <button
         type="button"
-        className="btn"
+        className="btn btn-secondary"
         onClick={() => onPageChange(page + 1)}
         disabled={page >= pages}
       >

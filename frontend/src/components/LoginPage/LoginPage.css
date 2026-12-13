@@ -8,37 +8,31 @@
   max-width: 420px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 2rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
   box-shadow: var(--shadow);
-  margin-top: 2rem;
+  margin-top: var(--space-5);
 }
 
 .login-field {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .login-field small {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: var(--space-1);
 }
 
 .login-submit {
   width: 100%;
-  margin-top: 1.25rem;
+  margin-top: var(--space-5);
 }
 
 .login-switch {
-  text-align: center;
-  margin: 1rem 0 0;
-}
-
-.login-switch-button {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: underline;
-  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
 }

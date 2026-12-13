@@ -112,7 +112,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel }) {
         <button type="submit" className="btn btn-primary" disabled={saving}>
           {saving ? "Saving…" : isEditing ? "Save changes" : "Add application"}
         </button>
-        <button type="button" className="btn" onClick={onCancel}>
+        <button type="button" className="btn btn-secondary" onClick={onCancel}>
           Cancel
         </button>
       </div>

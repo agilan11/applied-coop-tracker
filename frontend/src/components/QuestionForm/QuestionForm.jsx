@@ -82,6 +82,7 @@ export default function QuestionForm({ user }) {
   if (notAuthor) {
     return (
       <div className="page">
+        <h1>You cannot edit this question</h1>
         <p className="error-message" role="alert">
           Only the person who shared this question can edit it.
         </p>
@@ -93,6 +94,7 @@ export default function QuestionForm({ user }) {
   if (!options || !form) {
     return (
       <div className="page">
+        <h1>Question form</h1>
         {error ? (
           <p className="error-message" role="alert">
             {error}
@@ -105,7 +107,7 @@ export default function QuestionForm({ user }) {
   }
 
   return (
-    <div className="page question-form-page">
+    <div className="page">
       <form className="question-form" onSubmit={handleSubmit}>
         <h1>
           {isEditing ? "Edit your question" : "Share an interview question"}
@@ -230,7 +232,7 @@ export default function QuestionForm({ user }) {
           </button>
           <Link
             to={isEditing ? `/questions/${id}` : "/questions"}
-            className="btn"
+            className="btn btn-secondary"
           >
             Cancel
           </Link>

@@ -1,68 +1,49 @@
 .home-hero {
-  background: linear-gradient(135deg, #1f4e79, #2f6fb0);
-  color: #fff;
-  border-radius: 12px;
-  padding: 2.5rem 2rem;
-  margin-bottom: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: var(--space-2) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-6) var(--space-5);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow);
 }
 
 .home-hero h1 {
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-size: var(--text-2xl);
   max-width: 22ch;
 }
 
 .home-lead {
   max-width: 60ch;
-  font-size: 1.1rem;
-  opacity: 0.95;
+  font-size: var(--text-lg);
 }
 
 .home-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.home-hero .btn-primary {
-  background: #fff;
-  color: var(--color-primary);
-  border-color: #fff;
-}
-
-.home-hero .btn-primary:hover {
-  background: var(--color-primary-soft);
-}
-
-.home-hero .btn:not(.btn-primary) {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.6);
-}
-
-.home-hero .btn:not(.btn-primary):hover {
-  background: rgba(255, 255, 255, 0.12);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
 }
 
 .home-guide-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .home-guide {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
   box-shadow: var(--shadow);
 }
 
 .home-guide ol {
-  padding-left: 1.2rem;
+  padding-left: var(--space-5);
   margin: 0;
 }
 
 .home-guide li {
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
 }

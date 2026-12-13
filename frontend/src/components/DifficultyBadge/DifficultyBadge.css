@@ -1,22 +1,22 @@
 .difficulty-badge {
   display: inline-block;
-  border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 700;
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .difficulty-easy {
-  background: #e3f4ea;
-  color: #1d7a46;
+  background: var(--color-difficulty-easy-bg);
+  color: var(--color-difficulty-easy);
 }
 
 .difficulty-medium {
-  background: #fdf1dc;
-  color: #8a5300;
+  background: var(--color-difficulty-medium-bg);
+  color: var(--color-difficulty-medium);
 }
 
 .difficulty-hard {
-  background: #fdecea;
-  color: #b42318;
+  background: var(--color-difficulty-hard-bg);
+  color: var(--color-difficulty-hard);
 }

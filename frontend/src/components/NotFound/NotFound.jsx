@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="page">
       <h1>Page not found</h1>
       <p className="muted">That page does not exist.</p>
-      <Link to="/" className="btn">
+      <Link to="/" className="btn btn-secondary">
         Back to home
       </Link>
     </div>

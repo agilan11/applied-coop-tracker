@@ -102,7 +102,7 @@ export default function QuestionFilters({
 
       <button
         type="button"
-        className="btn question-filters-reset"
+        className="btn btn-secondary question-filters-reset"
         onClick={onReset}
         disabled={!hasFilters}
       >

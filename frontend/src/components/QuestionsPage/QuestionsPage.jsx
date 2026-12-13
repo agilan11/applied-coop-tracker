@@ -131,7 +131,11 @@ export default function QuestionsPage({ user }) {
             + Share a question
           </Link>
         ) : (
-          <Link to="/login" state={{ from: "/questions/new" }} className="btn">
+          <Link
+            to="/login"
+            state={{ from: "/questions/new" }}
+            className="btn btn-secondary"
+          >
             Log in to share a question
           </Link>
         )}

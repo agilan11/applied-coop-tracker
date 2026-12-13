@@ -75,7 +75,7 @@ export default function ApplicationFilters({ filters, onChange, onReset }) {
       <div className="application-filters-reset">
         <button
           type="button"
-          className="btn"
+          className="btn btn-secondary"
           onClick={onReset}
           disabled={!hasFilters}
         >
