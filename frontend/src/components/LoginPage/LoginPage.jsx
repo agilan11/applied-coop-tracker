@@ -17,6 +17,7 @@ export default function LoginPage({ onLogin }) {
   const isRegister = mode === "register";
   // RequireAuth sends people here with the page they wanted to open.
   const redirectTo = location.state?.from || "/applications";
+  const sharingQuestion = redirectTo === "/questions/new";
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -49,6 +50,12 @@ export default function LoginPage({ onLogin }) {
   return (
     <div className="page login-page">
       <form className="login-card" onSubmit={handleSubmit}>
+        {sharingQuestion && (
+          <p className="login-notice" role="status">
+            Log in or create an account to share your question. You&apos;ll go
+            straight back to the form.
+          </p>
+        )}
         <h1>{isRegister ? "Create your account" : "Log in to Applied"}</h1>
         <p className="muted">
           {isRegister

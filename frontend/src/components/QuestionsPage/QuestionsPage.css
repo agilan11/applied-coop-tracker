@@ -11,6 +11,15 @@
   margin: 0;
 }
 
+.questions-share-signin {
+  max-width: 34ch;
+}
+
+.questions-header .questions-share-signin p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
 .questions-layout {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);

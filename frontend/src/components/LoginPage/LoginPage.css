@@ -14,6 +14,14 @@
   margin-top: var(--space-5);
 }
 
+.login-notice {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border-left: var(--space-1) solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
 .login-field {
   margin-top: var(--space-4);
 }

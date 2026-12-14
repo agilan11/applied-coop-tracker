@@ -162,13 +162,20 @@ export default function QuestionsPage({ user }) {
             + Share a question
           </Link>
         ) : (
-          <Link
-            to="/login"
-            state={{ from: "/questions/new" }}
-            className="btn btn-secondary"
-          >
-            Log in to share a question
-          </Link>
+          <div className="questions-share-signin">
+            <Link
+              to="/login"
+              state={{ from: "/questions/new" }}
+              className="btn btn-secondary"
+              aria-describedby="share-signin-reason"
+            >
+              Log in to share a question
+            </Link>
+            <p id="share-signin-reason" className="muted">
+              An account lets others see who shared a question and makes sure
+              only you can edit or delete it.
+            </p>
+          </div>
         )}
       </div>
 
