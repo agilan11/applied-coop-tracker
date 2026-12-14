@@ -37,3 +37,9 @@ export const questionOptionsShape = PropTypes.shape({
   difficulties: PropTypes.arrayOf(PropTypes.string).isRequired,
   rounds: PropTypes.arrayOf(PropTypes.string).isRequired,
 });
+
+export const activeFilterShape = PropTypes.shape({
+  key: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  value: PropTypes.string.isRequired,
+});

@@ -10,8 +10,11 @@ export default function ChoiceFilter({
   onChange,
 }) {
   return (
-    <div>
-      <label htmlFor={id}>{label}</label>
+    <div className={value ? "filter-active" : undefined}>
+      <label htmlFor={id}>
+        {label}
+        {value && " (active)"}
+      </label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">{allLabel}</option>
         {choices.map((choice) => (

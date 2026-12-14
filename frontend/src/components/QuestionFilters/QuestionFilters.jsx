@@ -27,8 +27,11 @@ export default function QuestionFilters({
       aria-label="Filter questions"
       onSubmit={(event) => event.preventDefault()}
     >
-      <div className="question-filter">
-        <label htmlFor="question-search">Search</label>
+      <div className={searchText ? "filter-active" : undefined}>
+        <label htmlFor="question-search">
+          Search
+          {searchText && " (active)"}
+        </label>
         <input
           id="question-search"
           type="search"
@@ -71,7 +74,7 @@ export default function QuestionFilters({
         onChange={(round) => onChange({ round })}
       />
 
-      <div className="question-filter">
+      <div>
         <label htmlFor="question-sort">Sort by</label>
         <select
           id="question-sort"
@@ -89,7 +92,7 @@ export default function QuestionFilters({
       </div>
 
       {canFilterMine && (
-        <div className="question-filter question-filter-checkbox">
+        <div className="question-filter-checkbox">
           <input
             id="question-mine"
             type="checkbox"

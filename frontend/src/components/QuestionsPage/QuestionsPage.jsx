@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { questionsApi } from "../../api/client.js";
 import useDebouncedValue from "../../hooks/useDebouncedValue.js";
 import { userShape } from "../../utils/propShapes.js";
+import ActiveFilters from "../ActiveFilters/ActiveFilters.jsx";
 import QuestionFilters from "../QuestionFilters/QuestionFilters.jsx";
 import QuestionList from "../QuestionList/QuestionList.jsx";
 import Pagination from "../Pagination/Pagination.jsx";
@@ -46,6 +47,7 @@ export default function QuestionsPage({ user }) {
     pages: 1,
     error: "",
   });
+  const countRef = useRef(null);
   const loading = result.key !== queryString;
 
   useEffect(() => {
@@ -107,9 +109,38 @@ export default function QuestionsPage({ user }) {
     });
   }
 
+  const activeFilters = [
+    filters.q && { key: "q", label: "Search", value: filters.q },
+    filters.company && {
+      key: "company",
+      label: "Company",
+      value: filters.company,
+    },
+    filters.topic && { key: "topic", label: "Topic", value: filters.topic },
+    filters.difficulty && {
+      key: "difficulty",
+      label: "Difficulty",
+      value: filters.difficulty,
+    },
+    filters.round && {
+      key: "round",
+      label: "Interview round",
+      value: filters.round,
+    },
+    filters.mine && { key: "mine", label: "Questions", value: "Only mine" },
+  ].filter(Boolean);
+
+  // The control that was clicked disappears, so keep keyboard focus nearby.
   function handleReset() {
     setSearchText("");
     setSearchParams({});
+    countRef.current?.focus();
+  }
+
+  function handleRemoveFilter(key) {
+    if (key === "q") setSearchText("");
+    updateParams({ [key]: "" });
+    if (activeFilters.length === 1) countRef.current?.focus();
   }
 
   function handlePageChange(nextPage) {
@@ -153,7 +184,7 @@ export default function QuestionsPage({ user }) {
         />
 
         <section className="questions-results" aria-live="polite">
-          <p className="questions-count muted">
+          <p ref={countRef} tabIndex={-1} className="questions-count muted">
             {loading
               ? "Searching…"
               : `${result.total.toLocaleString()} question${result.total === 1 ? "" : "s"} found`}
@@ -163,7 +194,17 @@ export default function QuestionsPage({ user }) {
               {result.error}
             </p>
           )}
-          <QuestionList questions={result.questions} loading={loading} />
+          <ActiveFilters
+            filters={activeFilters}
+            onRemove={handleRemoveFilter}
+            onClearAll={handleReset}
+          />
+          <QuestionList
+            questions={result.questions}
+            loading={loading}
+            activeFilters={activeFilters}
+            onClearFilters={handleReset}
+          />
           <Pagination
             page={page}
             pages={result.pages}

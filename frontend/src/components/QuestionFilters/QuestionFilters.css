@@ -10,6 +10,16 @@
   top: var(--space-7);
 }
 
+.filter-active label {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.filter-active input,
+.filter-active select {
+  border: 2px solid var(--color-primary);
+}
+
 .question-filter-checkbox {
   display: flex;
   align-items: center;
