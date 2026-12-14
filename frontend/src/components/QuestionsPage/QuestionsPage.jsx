@@ -146,6 +146,9 @@ export default function QuestionsPage({ user }) {
   function handlePageChange(nextPage) {
     updateParams({ page: nextPage > 1 ? String(nextPage) : "" });
     window.scrollTo({ top: 0 });
+    // The pressed button may become disabled (first or last page), so move
+    // focus to the results count, which also tells the user the page changed.
+    countRef.current?.focus({ preventScroll: true });
   }
 
   return (
