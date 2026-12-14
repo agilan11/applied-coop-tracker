@@ -187,10 +187,33 @@ export default function QuestionsPage({ user }) {
           options={options}
           onChange={updateParams}
           onReset={handleReset}
-          canFilterMine={Boolean(user)}
         />
 
         <section className="questions-results" aria-live="polite">
+          {user && (
+            <div
+              className="questions-scope"
+              role="group"
+              aria-label="Show questions"
+            >
+              <button
+                type="button"
+                className={`btn ${filters.mine ? "btn-secondary" : "btn-primary"}`}
+                aria-pressed={!filters.mine}
+                onClick={() => updateParams({ mine: "" })}
+              >
+                All questions
+              </button>
+              <button
+                type="button"
+                className={`btn ${filters.mine ? "btn-primary" : "btn-secondary"}`}
+                aria-pressed={filters.mine}
+                onClick={() => updateParams({ mine: "true" })}
+              >
+                My questions
+              </button>
+            </div>
+          )}
           <p ref={countRef} tabIndex={-1} className="questions-count muted">
             {loading
               ? "Searching…"
@@ -211,6 +234,7 @@ export default function QuestionsPage({ user }) {
             loading={loading}
             activeFilters={activeFilters}
             onClearFilters={handleReset}
+            user={user}
           />
           <Pagination
             page={page}

@@ -72,6 +72,29 @@ export default function QuestionDetail({ user }) {
         </div>
         <h1>{question.question}</h1>
 
+        {isAuthor && (
+          <div className="question-detail-actions">
+            <Link
+              to={`/questions/${question._id}/edit`}
+              className="btn btn-secondary"
+            >
+              Edit question
+            </Link>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={handleDelete}
+            >
+              Delete question
+            </button>
+          </div>
+        )}
+        {deleteError && (
+          <p className="error-message" role="alert">
+            {deleteError}
+          </p>
+        )}
+
         <dl className="question-detail-facts">
           <div>
             <dt>Company</dt>
@@ -101,30 +124,6 @@ export default function QuestionDetail({ user }) {
             <p className="muted">The author did not add preparation notes.</p>
           )}
         </section>
-
-        {deleteError && (
-          <p className="error-message" role="alert">
-            {deleteError}
-          </p>
-        )}
-
-        {isAuthor && (
-          <div className="question-detail-actions">
-            <Link
-              to={`/questions/${question._id}/edit`}
-              className="btn btn-secondary"
-            >
-              Edit question
-            </Link>
-            <button
-              type="button"
-              className="btn btn-danger"
-              onClick={handleDelete}
-            >
-              Delete question
-            </button>
-          </div>
-        )}
       </article>
     </div>
   );

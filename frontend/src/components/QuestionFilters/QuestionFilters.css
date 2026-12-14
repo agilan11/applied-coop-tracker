@@ -20,20 +20,6 @@
   border: 2px solid var(--color-primary);
 }
 
-.question-filter-checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.question-filter-checkbox input {
-  width: auto;
-}
-
-.question-filter-checkbox label {
-  margin: 0;
-}
-
 .question-filters-reset {
   width: 100%;
 }

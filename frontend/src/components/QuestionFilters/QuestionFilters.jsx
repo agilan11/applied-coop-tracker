@@ -10,7 +10,6 @@ export default function QuestionFilters({
   options,
   onChange,
   onReset,
-  canFilterMine,
 }) {
   const hasFilters =
     searchText ||
@@ -91,18 +90,6 @@ export default function QuestionFilters({
         </select>
       </div>
 
-      {canFilterMine && (
-        <div className="question-filter-checkbox">
-          <input
-            id="question-mine"
-            type="checkbox"
-            checked={filters.mine}
-            onChange={(e) => onChange({ mine: e.target.checked ? "true" : "" })}
-          />
-          <label htmlFor="question-mine">Only my questions</label>
-        </div>
-      )}
-
       <button
         type="button"
         className="btn btn-secondary question-filters-reset"
@@ -129,5 +116,4 @@ QuestionFilters.propTypes = {
   options: questionOptionsShape.isRequired,
   onChange: PropTypes.func.isRequired,
   onReset: PropTypes.func.isRequired,
-  canFilterMine: PropTypes.bool.isRequired,
 };

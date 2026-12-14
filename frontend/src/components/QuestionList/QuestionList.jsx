@@ -1,5 +1,9 @@
 import PropTypes from "prop-types";
-import { activeFilterShape, questionShape } from "../../utils/propShapes.js";
+import {
+  activeFilterShape,
+  questionShape,
+  userShape,
+} from "../../utils/propShapes.js";
 import QuestionCard from "../QuestionCard/QuestionCard.jsx";
 import "./QuestionList.css";
 
@@ -13,6 +17,7 @@ export default function QuestionList({
   loading,
   activeFilters,
   onClearFilters,
+  user,
 }) {
   if (!loading && questions.length === 0) {
     if (activeFilters.length === 0) {
@@ -37,7 +42,7 @@ export default function QuestionList({
     <ul className={`question-list${loading ? " question-list-loading" : ""}`}>
       {questions.map((question) => (
         <li key={question._id}>
-          <QuestionCard question={question} />
+          <QuestionCard question={question} user={user} />
         </li>
       ))}
     </ul>
@@ -49,4 +54,5 @@ QuestionList.propTypes = {
   loading: PropTypes.bool.isRequired,
   activeFilters: PropTypes.arrayOf(activeFilterShape).isRequired,
   onClearFilters: PropTypes.func.isRequired,
+  user: userShape,
 };
