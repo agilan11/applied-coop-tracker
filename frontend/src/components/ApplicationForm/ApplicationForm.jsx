@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { APPLICATION_STATUSES } from "../../utils/constants.js";
 import { applicationShape } from "../../utils/propShapes.js";
@@ -18,6 +18,16 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel }) {
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const companyRef = useRef(null);
+
+  // The form opens from a button, so move keyboard focus into it.
+  useEffect(() => {
+    companyRef.current?.focus();
+  }, []);
+
+  function handleKeyDown(event) {
+    if (event.key === "Escape") onCancel();
+  }
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -36,13 +46,18 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel }) {
   }
 
   return (
-    <form className="application-form" onSubmit={handleSubmit}>
+    <form
+      className="application-form"
+      onSubmit={handleSubmit}
+      onKeyDown={handleKeyDown}
+    >
       <h2>{isEditing ? "Edit application" : "Add an application"}</h2>
       <div className="application-form-grid">
         <div>
           <label htmlFor="app-company">Company</label>
           <input
             id="app-company"
+            ref={companyRef}
             name="company"
             value={form.company}
             onChange={handleChange}

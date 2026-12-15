@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import { authApi } from "./api/client.js";
 import NavBar from "./components/NavBar/NavBar.jsx";
@@ -13,10 +13,14 @@ import QuestionForm from "./components/QuestionForm/QuestionForm.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import NotFound from "./components/NotFound/NotFound.jsx";
 
+// Elements are created before RequireAuth decides what to render, so the
+// question form is only created once there is a user (its user prop is
+// required). `false` still counts as RequireAuth's required child.
 export default function App() {
   const [user, setUser] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const navigate = useNavigate();
+  const mainRef = useRef(null);
 
   // On first load, ask the server whether a session already exists.
   useEffect(() => {
@@ -31,6 +35,8 @@ export default function App() {
     await authApi.logout();
     setUser(null);
     navigate("/");
+    // The Log out button is gone, so keep keyboard focus on the page.
+    mainRef.current?.focus();
   }
 
   return (
@@ -39,7 +45,7 @@ export default function App() {
         Skip to main content
       </a>
       {!checkingSession && <NavBar user={user} onLogout={handleLogout} />}
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} ref={mainRef}>
         {checkingSession ? (
           <p className="page muted">Loading…</p>
         ) : (
@@ -67,7 +73,7 @@ export default function App() {
               path="/questions/new"
               element={
                 <RequireAuth user={user}>
-                  <QuestionForm user={user} />
+                  {Boolean(user) && <QuestionForm user={user} />}
                 </RequireAuth>
               }
             />
@@ -79,7 +85,7 @@ export default function App() {
               path="/questions/:id/edit"
               element={
                 <RequireAuth user={user}>
-                  <QuestionForm user={user} />
+                  {Boolean(user) && <QuestionForm user={user} />}
                 </RequireAuth>
               }
             />

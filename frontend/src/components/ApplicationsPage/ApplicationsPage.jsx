@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { applicationsApi } from "../../api/client.js";
 import useDebouncedValue from "../../hooks/useDebouncedValue.js";
 import { APPLICATION_STATUSES } from "../../utils/constants.js";
@@ -21,6 +21,10 @@ export default function ApplicationsPage() {
   const [error, setError] = useState("");
   // null = form closed, {} = adding a new one, an application = editing it
   const [editing, setEditing] = useState(null);
+  const addButtonRef = useRef(null);
+  // Where keyboard focus goes after the form closes: the Edit button of the
+  // card that was being edited, or the Add button.
+  const focusAfterClose = useRef(null);
   const debouncedFilters = useDebouncedValue(filters, 300);
   // Which filter set the current list was loaded for; while it differs
   // from the active filters, a request is in flight.
@@ -45,6 +49,18 @@ export default function ApplicationsPage() {
     };
   }, [requestKey]);
 
+  useEffect(() => {
+    if (editing || !focusAfterClose.current) return;
+    const target = document.getElementById(focusAfterClose.current);
+    (target || addButtonRef.current)?.focus();
+    focusAfterClose.current = null;
+  }, [editing]);
+
+  function closeForm() {
+    focusAfterClose.current = editing?._id ? `edit-${editing._id}` : "add";
+    setEditing(null);
+  }
+
   function replaceApplication(updated) {
     setApplications((current) =>
       current.map((a) => (a._id === updated._id ? updated : a)),
@@ -59,7 +75,7 @@ export default function ApplicationsPage() {
       const { application } = await applicationsApi.create(data);
       setApplications((current) => [application, ...current]);
     }
-    setEditing(null);
+    closeForm();
   }
 
   async function handleStatusChange(id, status) {
@@ -81,7 +97,9 @@ export default function ApplicationsPage() {
       setApplications((current) =>
         current.filter((a) => a._id !== application._id),
       );
-      if (editing?._id === application._id) setEditing(null);
+      // The deleted card (and its buttons) are gone, so keep focus nearby.
+      if (editing?._id === application._id) closeForm();
+      else addButtonRef.current?.focus();
     } catch (err) {
       setError(err.message);
     }
@@ -97,6 +115,7 @@ export default function ApplicationsPage() {
         <h1>My Applications</h1>
         {!editing && (
           <button
+            ref={addButtonRef}
             type="button"
             className="btn btn-primary"
             onClick={() => setEditing({})}
@@ -116,7 +135,7 @@ export default function ApplicationsPage() {
           key={editing._id || "new"}
           initialValues={editing._id ? editing : undefined}
           onSubmit={handleSave}
-          onCancel={() => setEditing(null)}
+          onCancel={closeForm}
         />
       )}
 

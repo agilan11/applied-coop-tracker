@@ -27,6 +27,32 @@ Applied has two independent features:
 
 The full design document, with personas, user stories, and wireframes, is in [docs/DESIGN.md](docs/DESIGN.md).
 
+## What's new in the final version
+
+- **Design system**: Bricolage Grotesque and Source Sans 3 fonts, a calm teal palette, a spacing scale, and one set of button styles used everywhere (teal to approve, outlined to cancel, red outline to delete).
+- **Dark theme**: follows your system setting by default; the **Dark theme** button in the navigation bar switches it and remembers your choice.
+- **Drag and drop**: drag an application card to another column on the board. The **Move to** buttons still work for keyboard users.
+- **Insights page**: totals, a count for each status, your response rate, and a chart of applications per week for the last 12 weeks.
+- **Question bank usability**: active filters are highlighted and shown as removable chips, empty results explain which filters are on, an **All questions / My questions** toggle, a **Yours** label with an Edit button on your own questions, and a short explanation of why sharing needs an account.
+
+## How to use
+
+**Application Tracker**
+
+1. Log in (or create an account), then open **My Applications**.
+2. Select **+ Add application** and enter the company, role, date applied, status, and any notes.
+3. Move a card to another status by dragging it to another column, or with its **Move to** buttons.
+4. Narrow the board with the **Filter applications** form (company, role, status, date range).
+5. Open **Insights** to see your totals, response rate, and applications per week.
+
+**Interview Question Bank**
+
+1. Open **Question Bank** (no login needed). Search by keyword and filter by company, topic, difficulty, and interview round. Active filters appear as chips you can remove one at a time.
+2. Open a question to read its company, role, round, and preparation notes.
+3. Logged in, select **+ Share a question** to post one. Use **My questions** to list only yours; each shows a **Yours** label and an **Edit** button. Edit and Delete are also at the top of your question's page.
+
+Use the **Dark theme** button in the navigation bar to switch between light and dark.
+
 ## Screenshots
 
 **Home page**: what Applied does, with step-by-step instructions for both features.
@@ -44,6 +70,53 @@ The full design document, with personas, user stories, and wireframes, is in [do
 **Question detail**: interview details and preparation notes.
 
 ![Question detail page](docs/screenshots/question-detail.png)
+
+## Design
+
+**Fonts.** Headings use **Bricolage Grotesque** (600 and 700) and body text and controls use **Source Sans 3** (400, 600, and 700), loaded from Google Fonts. Bricolage Grotesque is a friendly, slightly condensed grotesque that gives headings personality, while Source Sans 3 is a highly legible humanist sans for forms and dense lists. They pair well because they have similar x-heights and proportions but clearly different character, so headings stand out without clashing with the body text. Type scale: 0.8, 0.9, 1, 1.25, 1.6, and 2.2 rem, with line height 1.5 for body text and 1.2 for headings.
+
+**Palette.** Calm, trustworthy colors for a career tool: teal for progress and approval, with a warm amber accent. All values are CSS variables in `frontend/src/styles/global.css`; the dark theme overrides every one of them.
+
+| Role | Light | Dark | Used for |
+|---|---|---|---|
+| Background | `#F4F7F6` | `#0F1A1C` | page background |
+| Surface | `#FFFFFF` | `#16262A` | cards, forms, navigation bar |
+| Surface 2 | `#EAF0EE` | `#1D3236` | board columns, chips, hover |
+| Border | `#CDD8D5` | `#2E474C` | card outlines, dividers |
+| Strong border | `#5F7378` | `#7E9A9F` | input and secondary button borders (at least 3:1) |
+| Text | `#14262A` | `#E6EEEC` | body text |
+| Muted text | `#4C5F63` | `#A9BCB8` | secondary text |
+| Primary (approve) | `#1F7A6E` | `#4FC1AE` | primary buttons, links, active states |
+| Primary hover | `#17615A` | `#7AD6C6` | hover, active navigation link |
+| Accent / focus | `#F2A33A` | `#F2A33A` | decorative top border, focus ring (never text) |
+| Danger | `#B3261E` | `#F28B82` | Delete buttons, error messages |
+| Applied | `#2F5F9E` | `#8DB6EC` | status column and stat card |
+| Interviewing | `#8A5300` | `#F0B254` | status column and stat card |
+| Offer | `#1D6B3F` | `#6FD39A` | status column and stat card |
+| Rejected | `#8A3B3B` | `#E59A9A` | status column and stat card |
+
+Every text and background pair we use reaches at least 4.5:1 contrast (most are above 6:1), and borders that identify controls reach at least 3:1. The focus ring is a 3px amber outline with a dark inner ring, so it is visible on every background.
+
+**Buttons.** One rule set across both features: **primary** (teal fill) for actions that approve or save (Add application, Save changes, Share question, Log in, Create account); **secondary** (outlined) for cancel and neutral actions (Cancel, Clear filters, Log out, Previous/Next, Move to, Edit); **danger** (red outline, red fill on hover) for every Delete. All buttons share the same height, radius, weight, and focus ring.
+
+**Spacing.** A 4px-based scale (4, 8, 12, 16, 24, 32, 48 px) and two radii (6 and 10 px). Every page uses the same centered container with the same side padding.
+
+## Accessibility
+
+- **Keyboard**: every feature works with the keyboard alone. A **Skip to main content** link is the first focusable element. Drag and drop has a keyboard alternative (the **Move to** buttons). Opening the application form moves focus into it, Escape or Cancel closes it and returns focus to the button that opened it, and removing a filter chip, changing pages, deleting, or logging out keeps focus on the page instead of losing it.
+- **Structure**: header with navigation, one `main`, and a footer; exactly one `h1` per page with no skipped heading levels; real `button`, `a`, `input`, and `select` elements for everything interactive.
+- **Not color alone**: statuses, active filters, the pressed theme and All/My toggles, and drop targets all have a text label or a shape change as well as a color.
+- **Charts**: the weekly chart is an SVG with a descriptive label, plus a visually hidden data table with the same numbers for screen readers.
+
+**axe** (wcag2a, wcag2aa, wcag21aa, wcag22aa, best-practice): 0 violations on every page (home, login in both modes, My Applications with the form open and closed, Insights, Question Bank with filters and with no results, question detail for your own and someone else's question, share and edit forms, and the 404 page), logged in and logged out, in both light and dark themes.
+
+**Lighthouse accessibility**: 100 on `/`, 100 on `/applications`, 100 on `/questions`, and 100 on `/stats`.
+
+Justified items:
+
+- axe marks the weekly chart's SVG text as "needs review" for color contrast because it cannot determine the background of SVG text. We checked these by hand: 6.72:1 (light) and 7.86:1 (dark) for axis labels, and 15.67:1 (light) and 13.24:1 (dark) for bar values.
+- axe marks the decorative check mark inside the Dark theme button as "needs review" because it is a symbol rather than text. It is hidden from screen readers; the button's text label carries the meaning.
+- Delete uses the browser's built-in confirmation dialog, which is keyboard and screen reader accessible but cannot be styled to match the app.
 
 ## Tech stack
 

@@ -63,6 +63,7 @@ export default function ApplicationCard({
         <button
           type="button"
           className="btn btn-secondary"
+          id={`edit-${application._id}`}
           onClick={() => onEdit(application)}
         >
           Edit

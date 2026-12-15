@@ -12,7 +12,7 @@ Co-op search at Northeastern means applying to dozens of companies at once. Most
 - **Application Tracker** (owner: Srujan). Students log each application with company, role, date applied, status, and notes. They see the applications on a board grouped by status (Applied, Interviewing, Offer, Rejected), change a status with one button, and search or filter by company, role, status, and date. Applications are private to each account.
 - **Interview Question Bank** (owner: Lakshmana). Students search a shared bank of interview questions by keyword, company, topic, difficulty, and interview round. They open a question to read its preparation notes, and they share, edit, or delete questions they were asked.
 
-Users log in with Passport, so applications stay private and every shared question shows who posted it. The database is seeded with 1,200 synthetic interview questions and about 350 synthetic applications for demo accounts.
+Users log in with Passport, so applications stay private and every shared question shows who posted it. The database is seeded with 1,200 synthetic interview questions and about 300 synthetic applications for demo accounts.
 
 The two features do not depend on each other. Each question stores its own company and role, so the question bank never reads the applications collection.
 
