@@ -10,10 +10,7 @@ export default function ApplicationFilters({ filters, onChange, onReset }) {
   const hasFilters = Object.values(filters).some(Boolean);
 
   return (
-    <form
-      className="application-filters"
-      onSubmit={(event) => event.preventDefault()}
-    >
+    <form onSubmit={(event) => event.preventDefault()}>
       <fieldset className="application-filters-fieldset">
         <legend>Filter applications</legend>
         <div className="application-filters-grid">

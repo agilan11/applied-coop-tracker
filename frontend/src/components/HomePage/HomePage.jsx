@@ -29,7 +29,7 @@ export default function HomePage({ user }) {
         </div>
       </section>
 
-      <section className="home-guides" aria-labelledby="how-to-heading">
+      <section aria-labelledby="how-to-heading">
         <h2 id="how-to-heading">How to use Applied</h2>
         <div className="home-guide-grid">
           <article className="home-guide">
