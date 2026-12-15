@@ -26,7 +26,7 @@ export default function QuestionFilters({
       aria-label="Filter questions"
       onSubmit={(event) => event.preventDefault()}
     >
-      <div className={searchText ? "filter-active" : undefined}>
+      <div className={searchText ? "question-search-active" : undefined}>
         <label htmlFor="question-search">
           Search
           {searchText && " (active)"}

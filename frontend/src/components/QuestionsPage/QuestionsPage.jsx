@@ -152,7 +152,7 @@ export default function QuestionsPage({ user }) {
   }
 
   return (
-    <div className="page questions-page">
+    <div className="page">
       <div className="questions-header">
         <div>
           <h1>Interview Question Bank</h1>
@@ -192,7 +192,7 @@ export default function QuestionsPage({ user }) {
           onReset={handleReset}
         />
 
-        <section className="questions-results" aria-live="polite">
+        <section aria-live="polite">
           {user && (
             <div
               className="questions-scope"

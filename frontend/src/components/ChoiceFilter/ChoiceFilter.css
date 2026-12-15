@@ -1,0 +1,8 @@
+.choice-filter-active label {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.choice-filter-active select {
+  border: 2px solid var(--color-primary);
+}

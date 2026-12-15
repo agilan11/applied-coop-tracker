@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import "./ChoiceFilter.css";
 
 // A labelled <select> with an "all" option, used by the question filters.
 export default function ChoiceFilter({
@@ -10,7 +11,7 @@ export default function ChoiceFilter({
   onChange,
 }) {
   return (
-    <div className={value ? "filter-active" : undefined}>
+    <div className={value ? "choice-filter-active" : undefined}>
       <label htmlFor={id}>
         {label}
         {value && " (active)"}

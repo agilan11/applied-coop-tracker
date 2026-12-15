@@ -10,13 +10,12 @@
   top: var(--space-7);
 }
 
-.filter-active label {
+.question-search-active label {
   font-weight: 700;
   color: var(--color-primary);
 }
 
-.filter-active input,
-.filter-active select {
+.question-search-active input {
   border: 2px solid var(--color-primary);
 }
 
