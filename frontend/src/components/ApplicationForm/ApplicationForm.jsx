@@ -4,7 +4,14 @@ import { APPLICATION_STATUSES } from "../../utils/constants.js";
 import { applicationShape } from "../../utils/propShapes.js";
 import "./ApplicationForm.css";
 
-const today = () => new Date().toISOString().slice(0, 10);
+// The local calendar date, not the UTC one: toISOString() would prefill
+// tomorrow for anyone west of UTC during their evening.
+const today = () => {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+};
 
 // Used both to add a new application and to edit an existing one.
 export default function ApplicationForm({ initialValues, onSubmit, onCancel }) {
