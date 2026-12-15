@@ -47,3 +47,7 @@
 .home-guide li {
   margin-bottom: var(--space-2);
 }
+
+.home-theme-note {
+  margin-top: var(--space-4);
+}

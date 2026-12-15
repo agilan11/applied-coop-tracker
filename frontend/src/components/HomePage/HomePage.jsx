@@ -41,8 +41,9 @@ export default function HomePage({ user }) {
                 applied, status, and any notes.
               </li>
               <li>
-                Your applications appear on a board grouped by status. Use the
-                Move to buttons on a card when you hear back.
+                Your applications appear on a board grouped by status. When you
+                hear back, drag the card to another column or use its Move to
+                buttons.
               </li>
               <li>
                 Filter by company, role, status, or date range to find one
@@ -71,12 +72,16 @@ export default function HomePage({ user }) {
                 Logged in? Select Share a question to post one you were asked.
               </li>
               <li>
-                Edit or delete your own questions from their detail page. Use
-                Only my questions to list them.
+                Select My questions to list only yours. Edit one from the list,
+                or edit or delete it from its detail page.
               </li>
             </ol>
           </article>
         </div>
+        <p className="home-theme-note">
+          Use the Dark theme button in the navigation bar to switch between
+          light and dark.
+        </p>
       </section>
     </div>
   );

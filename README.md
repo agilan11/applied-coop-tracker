@@ -59,11 +59,19 @@ Use the **Dark theme** button in the navigation bar to switch between light and 
 
 ![Applied home page](docs/screenshots/home.png)
 
-**Application Tracker**: applications grouped by status, with filters and one-click status changes.
+**Application Tracker**: applications grouped by status, with filters. Drag a card to another column or use its Move to buttons.
 
 ![My Applications status board](docs/screenshots/application-board.png)
 
-**Interview Question Bank**: search and filter 1,200 interview questions.
+**Insights**: totals per status, response rate, and applications per week.
+
+![Insights page](docs/screenshots/insights.png)
+
+**Dark theme**: the same board in the dark theme.
+
+![My Applications status board in the dark theme](docs/screenshots/application-board-dark.png)
+
+**Interview Question Bank**: search and filter 1,200 interview questions, or switch to My questions to see your own.
 
 ![Interview Question Bank](docs/screenshots/question-bank.png)
 
