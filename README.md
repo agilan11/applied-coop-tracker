@@ -3,8 +3,9 @@
 **Track every co-op application and prepare with interview questions shared by students.**
 
 - **Live app**: https://applied-coop-tracker.vercel.app
-- **Demo video**: https://www.youtube.com/watch?v=6uTBFgl46nI
-- **Slides**: https://docs.google.com/presentation/d/13ufjBw5ph3RnRZhfXCPjKZLmb631WQGIAWf5Za7HZmU/edit?usp=sharing
+- **Demo video**: https://youtu.be/7AXJjcRzH2I
+- **Slides**: https://docs.google.com/presentation/d/1sHqLEOZx_vopunMsvHNZkUDvcXLVi7biIN39tax8u2Y/edit?usp=sharing
+- **Usability study reports**: https://drive.google.com/drive/folders/1mLO0sh8hTaQ474DVbrvlCGm3ZSbpUzbK?usp=sharing
 
 ## Authors
 
@@ -85,23 +86,23 @@ Use the **Dark theme** button in the navigation bar to switch between light and 
 
 **Palette.** Calm, trustworthy colors for a career tool: teal for progress and approval, with a warm amber accent. All values are CSS variables in `frontend/src/styles/global.css`; the dark theme overrides every one of them.
 
-| Role | Light | Dark | Used for |
-|---|---|---|---|
-| Background | `#F4F7F6` | `#0F1A1C` | page background |
-| Surface | `#FFFFFF` | `#16262A` | cards, forms, navigation bar |
-| Surface 2 | `#EAF0EE` | `#1D3236` | board columns, chips, hover |
-| Border | `#CDD8D5` | `#2E474C` | card outlines, dividers |
-| Strong border | `#5F7378` | `#7E9A9F` | input and secondary button borders (at least 3:1) |
-| Text | `#14262A` | `#E6EEEC` | body text |
-| Muted text | `#4C5F63` | `#A9BCB8` | secondary text |
-| Primary (approve) | `#1F7A6E` | `#4FC1AE` | primary buttons, links, active states |
-| Primary hover | `#17615A` | `#7AD6C6` | hover, active navigation link |
-| Accent / focus | `#F2A33A` | `#F2A33A` | decorative top border, focus ring (never text) |
-| Danger | `#B3261E` | `#F28B82` | Delete buttons, error messages |
-| Applied | `#2F5F9E` | `#8DB6EC` | status column and stat card |
-| Interviewing | `#8A5300` | `#F0B254` | status column and stat card |
-| Offer | `#1D6B3F` | `#6FD39A` | status column and stat card |
-| Rejected | `#8A3B3B` | `#E59A9A` | status column and stat card |
+| Role              | Light     | Dark      | Used for                                          |
+| ----------------- | --------- | --------- | ------------------------------------------------- |
+| Background        | `#F4F7F6` | `#0F1A1C` | page background                                   |
+| Surface           | `#FFFFFF` | `#16262A` | cards, forms, navigation bar                      |
+| Surface 2         | `#EAF0EE` | `#1D3236` | board columns, chips, hover                       |
+| Border            | `#CDD8D5` | `#2E474C` | card outlines, dividers                           |
+| Strong border     | `#5F7378` | `#7E9A9F` | input and secondary button borders (at least 3:1) |
+| Text              | `#14262A` | `#E6EEEC` | body text                                         |
+| Muted text        | `#4C5F63` | `#A9BCB8` | secondary text                                    |
+| Primary (approve) | `#1F7A6E` | `#4FC1AE` | primary buttons, links, active states             |
+| Primary hover     | `#17615A` | `#7AD6C6` | hover, active navigation link                     |
+| Accent / focus    | `#F2A33A` | `#F2A33A` | decorative top border, focus ring (never text)    |
+| Danger            | `#B3261E` | `#F28B82` | Delete buttons, error messages                    |
+| Applied           | `#2F5F9E` | `#8DB6EC` | status column and stat card                       |
+| Interviewing      | `#8A5300` | `#F0B254` | status column and stat card                       |
+| Offer             | `#1D6B3F` | `#6FD39A` | status column and stat card                       |
+| Rejected          | `#8A3B3B` | `#E59A9A` | status column and stat card                       |
 
 Every text and background pair we use reaches at least 4.5:1 contrast (most are above 6:1), and borders that identify controls reach at least 3:1. The focus ring is a 3px amber outline with a dark inner ring, so it is visible on every background.
 
@@ -204,10 +205,10 @@ Requirements: Node.js 20.12 or newer, and a MongoDB database (a free MongoDB Atl
 
 The app is deployed as two Vercel projects from this repository:
 
-| Project | Root Directory | Framework | URL |
-|---|---|---|---|
-| Frontend (the app users open) | `frontend` | Vite | https://applied-coop-tracker.vercel.app |
-| API | `backend` | Express | https://applied-coop-tracker-api.vercel.app |
+| Project                       | Root Directory | Framework | URL                                         |
+| ----------------------------- | -------------- | --------- | ------------------------------------------- |
+| Frontend (the app users open) | `frontend`     | Vite      | https://applied-coop-tracker.vercel.app     |
+| API                           | `backend`      | Express   | https://applied-coop-tracker-api.vercel.app |
 
 `frontend/vercel.json` forwards every `/api/...` request to the API project and sends page URLs such as `/applications` to `index.html`, so React Router can show the right page. Because the browser only ever talks to the frontend's domain, no CORS setup is needed and the login cookie works normally.
 
